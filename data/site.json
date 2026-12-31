@@ -1,0 +1,369 @@
+{
+  "company": {
+    "name": "Temple Industrial",
+    "url": "https://templeindustrial.com",
+    "locality": "Temple",
+    "region": "TX",
+    "postal_code": "76504",
+    "email": "info@jencerinv.com",
+    "contacts": [
+      {
+        "name": "Spencer Neman",
+        "role": "Leasing and availability"
+      },
+      {
+        "name": "Jenna Neman",
+        "role": "Leasing and availability"
+      }
+    ],
+    "form_endpoint": "",
+    "analytics_html": "<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"d9ccbfdd57a54caab7cd4d52005af935\"}'></script><!-- End Cloudflare Web Analytics -->"
+  },
+  "properties": [
+    {
+      "id": "3906-range-rd",
+      "slug": "3906-range-rd-temple-tx",
+      "group": "warehouse",
+      "status": "coming",
+      "last_updated": "2026-12-31",
+      "name": "3906 Range Rd",
+      "street": "3906 Range Rd",
+      "zip": "76504",
+      "park": "Range Road Industrial Park",
+      "property_type": "Warehouse",
+      "deal": "for lease",
+      "offered_as": "Whole building",
+      "size_sf": 32000,
+      "rent_sf_year": 12,
+      "lease_type": "NNN (triple net)",
+      "nnn_sf_year": 2,
+      "clear_height_ft": 32,
+      "loading": "Truck loading docks",
+      "highway": "Range Rd meets NW H.K. Dodgen Loop (Loop 363) beside the park. The I-35 northbound on-ramp is 1.9 miles by road.",
+      "uses": "Distribution, light manufacturing, trades, or storage.",
+      "contact": "company",
+      "brokers_welcome": true,
+      "extra_facts": [],
+      "miles": {
+        "I-35 northbound on-ramp": 1.9,
+        "Austin": 69.9,
+        "Waco": 34.0,
+        "Dallas": 127.6,
+        "Fort Worth": 121.4,
+        "San Antonio": 148.1,
+        "Houston": 169.6,
+        "Killeen": 27.4,
+        "Draughon-Miller Central Texas Regional Airport (Temple)": 4.8,
+        "Killeen Regional Airport, at Fort Hood (formerly Fort Cavazos)": 37.0
+      },
+      "photos": [
+        {
+          "file": "range-road-industrial-park-aerial-temple-tx.jpg",
+          "alt": "Aerial view of the five buildings of Range Road Industrial Park beside NW H.K. Dodgen Loop in Temple, TX",
+          "caption": "Range Road Industrial Park seen from above, between Lucius McCelvey Rd and Range Rd, with NW H.K. Dodgen Loop along the north side. The park has five buildings."
+        }
+      ]
+    },
+    {
+      "id": "3918-range-rd-suite-b",
+      "slug": "3918-range-rd-suite-b-temple-tx",
+      "group": "warehouse",
+      "status": "coming",
+      "last_updated": "2026-12-31",
+      "name": "3918 Range Rd, Suite B",
+      "street": "3918 Range Rd, Suite B",
+      "zip": "76504",
+      "park": "Range Road Industrial Park",
+      "property_type": "Warehouse",
+      "deal": "for lease",
+      "offered_as": "Whole suite (Suite B of a two-tenant building)",
+      "size_sf": 20000,
+      "building_sf": 30000,
+      "rent_sf_year": 12,
+      "lease_type": "NNN (triple net)",
+      "nnn_sf_year": 2,
+      "clear_height_ft": 32,
+      "loading": "Truck loading docks",
+      "highway": "Range Rd meets NW H.K. Dodgen Loop (Loop 363) beside the park. The I-35 northbound on-ramp is 1.9 miles by road.",
+      "uses": "Distribution, light manufacturing, trades, or storage.",
+      "contact": "company",
+      "brokers_welcome": true,
+      "extra_facts": [],
+      "miles": {
+        "I-35 northbound on-ramp": 1.9,
+        "Austin": 69.9,
+        "Waco": 34.0,
+        "Dallas": 127.6,
+        "Fort Worth": 121.4,
+        "San Antonio": 148.1,
+        "Houston": 169.6,
+        "Killeen": 27.4,
+        "Draughon-Miller Central Texas Regional Airport (Temple)": 4.8,
+        "Killeen Regional Airport, at Fort Hood (formerly Fort Cavazos)": 37.0
+      },
+      "photos": [
+        {
+          "file": "range-road-industrial-park-aerial-temple-tx.jpg",
+          "alt": "Aerial view of the five buildings of Range Road Industrial Park beside NW H.K. Dodgen Loop in Temple, TX",
+          "caption": "Range Road Industrial Park seen from above. 3918 Range Rd is the building on Range Rd just south of the white-roofed building at the corner of NW H.K. Dodgen Loop."
+        }
+      ]
+    },
+    {
+      "id": "1600-eberhardt-rd",
+      "slug": "1600-eberhardt-rd-temple-tx",
+      "group": "building",
+      "status": "available",
+      "last_updated": "2026-12-31",
+      "name": "1600 Eberhardt Rd",
+      "street": "1600 Eberhardt Rd",
+      "zip": "76504",
+      "park": "Temple Industrial Park",
+      "property_type": "Flex / Industrial Building",
+      "deal": "for lease",
+      "offered_as": "Whole building, or Suite 100 (53,817 SF) and Suite 150 (54,683 SF)",
+      "size_sf": 108500,
+      "lot_acres": "14.26",
+      "clear_height_ft": 20,
+      "highway": "Direct access to I-35.",
+      "contact": "formation",
+      "extra_facts": [
+        [
+          "Power",
+          "3,000 amps, three-phase"
+        ],
+        [
+          "Backup power",
+          "Generator with automatic transfer switch"
+        ],
+        [
+          "Construction",
+          "Industrial tilt wall with steel joist and metal deck"
+        ],
+        [
+          "Year built",
+          "2001"
+        ],
+        [
+          "Roof",
+          "TPO, installed July 2026"
+        ],
+        [
+          "Signage",
+          "Monument and building signage available"
+        ]
+      ],
+      "miles": {
+        "Austin": 67.9,
+        "Waco": 34.6,
+        "Dallas": 128.1,
+        "Fort Worth": 121.9,
+        "San Antonio": 146.2,
+        "Houston": 169.1,
+        "Killeen": 25.5,
+        "Draughon-Miller Central Texas Regional Airport (Temple)": 4.6,
+        "Killeen Regional Airport, at Fort Hood (formerly Fort Cavazos)": 35.0
+      },
+      "photos": [
+        {
+          "file": "1600-eberhardt-rd-aerial-temple-tx.jpg",
+          "alt": "Aerial view of the 108,500 SF building at 1600 Eberhardt Rd, Temple, TX",
+          "caption": "1600 Eberhardt Rd from above: 108,500 SF on 14.26 acres."
+        },
+        {
+          "file": "1600-eberhardt-rd-exterior-temple-tx.jpg",
+          "alt": "Exterior of 1600 Eberhardt Rd, Temple, TX",
+          "caption": "Building exterior along Eberhardt Rd."
+        }
+      ]
+    },
+    {
+      "id": "2606-w-nugent-ave",
+      "slug": "2606-w-nugent-ave-temple-tx",
+      "group": "land",
+      "status": "available",
+      "last_updated": "2026-12-31",
+      "name": "2606 W Nugent Ave",
+      "street": "2606 W Nugent Ave",
+      "zip": "76504",
+      "park": "Temple Industrial Park",
+      "property_type": "Industrial Land",
+      "deal": "for sale, ground lease, or build-to-suit",
+      "size_acres": "32",
+      "uses": "Industrial, warehouse, or manufacturing.",
+      "highway": "Minutes from I-35.",
+      "contact": "land_broker_pending",
+      "extra_facts": [
+        [
+          "Buildable area",
+          "Up to 400,000 SF"
+        ],
+        [
+          "Road frontage",
+          "W Nugent Ave"
+        ],
+        [
+          "Neighbors",
+          "Borders Meta's data center campus; adjoins 1600 Eberhardt Rd"
+        ]
+      ],
+      "miles": {
+        "Austin": 68.2,
+        "Waco": 34.8,
+        "Dallas": 128.4,
+        "Fort Worth": 122.2,
+        "San Antonio": 146.4,
+        "Houston": 169.4,
+        "Killeen": 25.7,
+        "Draughon-Miller Central Texas Regional Airport (Temple)": 4.7
+      },
+      "photos": [
+        {
+          "file": "2606-w-nugent-ave-aerial-temple-tx.jpg",
+          "alt": "Aerial view of the 32-acre industrial land tract at 2606 W Nugent Ave, Temple, TX",
+          "caption": "The 32-acre tract at 2606 W Nugent Ave, beside Meta's campus and 1600 Eberhardt Rd."
+        }
+      ]
+    },
+    {
+      "id": "2520-n-general-bruce-dr",
+      "slug": "2520-n-general-bruce-dr-temple-tx",
+      "group": "land",
+      "status": "available",
+      "last_updated": "2026-12-31",
+      "name": "2520 N General Bruce Dr",
+      "street": "2520 N General Bruce Dr",
+      "zip": "76501",
+      "property_type": "Industrial Land",
+      "deal": "for sale, ground lease, or build-to-suit",
+      "size_acres": "32.56",
+      "uses": "Industrial outdoor storage, distribution, or manufacturing.",
+      "highway": "Direct I-35 visibility and frontage access.",
+      "contact": "land_broker_pending",
+      "extra_facts": [
+        [
+          "Buildable area",
+          "Up to 400,000 SF"
+        ],
+        [
+          "Zoning",
+          "Heavy and light industrial"
+        ],
+        [
+          "Rail",
+          "About 2,040 feet of BNSF rail frontage along the west boundary"
+        ],
+        [
+          "Power",
+          "Three-phase"
+        ],
+        [
+          "Site condition",
+          "Existing stabilized areas and driveways"
+        ]
+      ],
+      "miles": {
+        "Austin": 68.1,
+        "Waco": 34.8,
+        "Dallas": 128.3,
+        "Fort Worth": 122.1,
+        "San Antonio": 146.4,
+        "Houston": 169.3,
+        "Killeen": 25.6,
+        "Draughon-Miller Central Texas Regional Airport (Temple)": 6.4
+      },
+      "photos": [
+        {
+          "file": "2520-n-general-bruce-dr-aerial-temple-tx.jpg",
+          "alt": "Aerial view of 2520 N General Bruce Dr with I-35 frontage, Temple, TX",
+          "caption": "The 32.56-acre tract with its I-35 frontage."
+        },
+        {
+          "file": "2520-n-general-bruce-dr-aerial-2-temple-tx.jpg",
+          "alt": "Second aerial view of the land at 2520 N General Bruce Dr, Temple, TX",
+          "caption": "A second aerial view of the tract."
+        }
+      ]
+    },
+    {
+      "id": "hilliard-rd-parcels",
+      "slug": "hilliard-rd-parcels-temple-tx",
+      "group": "land",
+      "status": "available",
+      "last_updated": "2026-12-31",
+      "name": "Hilliard Rd Parcels",
+      "street": "Hilliard Rd, near Texell Credit Union",
+      "zip": "",
+      "property_type": "Retail / Restaurant Land",
+      "deal": "for sale or ground lease",
+      "size_text": "Three parcels",
+      "uses": "Retail or restaurant.",
+      "contact": "land_broker_pending",
+      "extra_facts": [
+        [
+          "Nearby",
+          "Texell Credit Union"
+        ]
+      ],
+      "miles": {},
+      "photos": []
+    }
+  ],
+  "leased": [
+    {
+      "name": "3940 Range Rd",
+      "park": "Range Road Industrial Park",
+      "size_sf": 37000,
+      "type": "Warehouse / Manufacturing"
+    },
+    {
+      "name": "3918 Range Rd, Suite A",
+      "park": "Range Road Industrial Park",
+      "size_sf": 10000,
+      "type": "Warehouse"
+    },
+    {
+      "name": "10986 NW H.K. Dodgen Loop",
+      "park": "Range Road Industrial Park",
+      "size_sf": 60000,
+      "type": "Warehouse / Manufacturing"
+    },
+    {
+      "name": "3831 Lucius McCelvey Dr",
+      "park": "Range Road Industrial Park",
+      "size_sf": 70000,
+      "type": "Warehouse / Manufacturing"
+    },
+    {
+      "name": "2501 N General Bruce Dr",
+      "park": "",
+      "size_sf": 210000,
+      "type": "Warehouse / Manufacturing"
+    },
+    {
+      "name": "2002 W Scott Blvd",
+      "park": "",
+      "size_sf": 12000,
+      "type": "Office"
+    }
+  ],
+  "brokers": {
+    "formation": {
+      "company": "Formation Real Estate",
+      "people": [
+        {
+          "name": "John Jinks, CCIM",
+          "phone": "(512) 791-7329",
+          "phone_e164": "+15127917329",
+          "email": "jjinks@formationtx.com"
+        },
+        {
+          "name": "David Barber",
+          "phone": "(817) 366-7386",
+          "phone_e164": "+18173667386",
+          "email": "dbarber@formationtx.com"
+        }
+      ]
+    }
+  }
+}
