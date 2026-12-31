@@ -5,23 +5,15 @@
     "locality": "Temple",
     "region": "TX",
     "postal_code": "76504",
-    "phone": "(254) 598-0191",
-    "phone_e164": "+12545980191",
-    "phone_accepts_texts": false,
+    "email": "info@jencerinv.com",
     "contacts": [
       {
         "name": "Spencer Neman",
-        "role": "Leasing and availability",
-        "email": "Spencer@jencerinv.com",
-        "phone": "(254) 598-0191",
-        "phone_e164": "+12545980191"
+        "role": "Leasing and availability"
       },
       {
         "name": "Jenna Neman",
-        "role": "Leasing and availability",
-        "email": "Jenna@jencerinv.com",
-        "phone": "(254) 231-5898",
-        "phone_e164": "+12542315898"
+        "role": "Leasing and availability"
       }
     ],
     "form_endpoint": "",
@@ -241,7 +233,7 @@
       "last_updated": "2026-12-31",
       "name": "2520 N General Bruce Dr",
       "street": "2520 N General Bruce Dr",
-      "zip": "",
+      "zip": "76501",
       "property_type": "Industrial Land",
       "deal": "for sale, ground lease, or build-to-suit",
       "size_acres": "32.56",

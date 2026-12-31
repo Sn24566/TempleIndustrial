@@ -18,7 +18,9 @@ ORG = URL + "/#organization"
 e = html.escape
 STATUS = {"available": "Available", "coming": "Coming available", "leased": "Leased - not available"}
 CITY = f'{C["locality"]}, {C["region"]}'
-MAIN, SECOND = C["contacts"][0], C["contacts"][1]
+MAIL = C["email"]
+MAIN = dict(C["contacts"][0], email=MAIL)
+NAMES = " or ".join(x["name"] for x in C["contacts"])
 
 
 def money(v): return f"${v:,.2f}"
@@ -51,7 +53,7 @@ def headline(p):
 
 def people(p):
     if p["contact"] == "company":
-        return [dict(MAIN, company=C["name"]), dict(SECOND, company=C["name"])]
+        return [dict(MAIN, company=C["name"])]
     if p["contact"] in D["brokers"]:
         b = D["brokers"][p["contact"]]
         return [dict(x, company=b["company"]) for x in b["people"]]
@@ -59,12 +61,10 @@ def people(p):
 
 
 def mailto(p):
-    a, b = people(p)[:2]
+    a, *rest = people(p)
+    cc = f'cc={rest[0]["email"]}&' if rest else ""
     body = f'Hello,\r\n\r\nI am interested in {address(p)}.\r\n\r\nCompany:\r\nIntended use:\r\nMove-in date:\r\nPhone:\r\n'
-    return f'mailto:{a["email"]}?cc={b["email"]}&subject={quote("Inquiry: " + address(p))}&body={quote(body)}'
-
-
-def call_label(): return "Call or text" if C["phone_accepts_texts"] else "Call"
+    return f'mailto:{a["email"]}?{cc}subject={quote("Inquiry: " + address(p))}&body={quote(body)}'
 
 
 def facts(p):
@@ -90,7 +90,7 @@ def facts(p):
     if p.get("uses"): r.append(("Suitable uses", p["uses"]))
     if p.get("brokers_welcome"): r.append(("Tenant brokers", "Welcome"))
     for i, x in enumerate(people(p) if is_open(p) else []):
-        r.append(("Contact" if i == 0 else "Second contact", f'{x["name"]}, {x["company"]}, {x["phone"]}, {x["email"]}'))
+        r.append(("Contact" if i == 0 else "Second contact", ", ".join(x[k] for k in ("name", "company", "phone", "email") if x.get(k))))
     return r
 
 
@@ -116,9 +116,10 @@ def inquire_sentence(p, linked=False):
     if p["contact"] == "land_broker_pending":
         return "A listing broker represents this property. The broker's name and contact details will be added to this page."
     a = people(p)[0]
-    ph = f'<a href="tel:{a["phone_e164"]}">{a["phone"]}</a>' if linked else a["phone"]
+    ph = ""
+    if a.get("phone"): ph = (f'<a href="tel:{a["phone_e164"]}">{a["phone"]}</a>' if linked else a["phone"]) + " or "
     em = f'<a href="{e(mailto(p))}">{a["email"]}</a>' if linked else a["email"]
-    s = f'How to inquire: contact {a["name"]} of {a["company"]} at {ph} or {em}'
+    s = f'How to inquire: contact {a["name"]} of {a["company"]} at {ph}{em}'
     if p["contact"] == "company":
         u = f'<a href="{inquire_url(p)}">{inquire_url(p)}</a>' if linked else inquire_url(p)
         s += f', or use {u}'
@@ -134,7 +135,7 @@ def faq(p):
         ("What does the tenant pay on top of rent?", f'The lease is triple net, so the tenant also pays property taxes, insurance and maintenance. These are estimated at {money(x)} per square foot per year, or ${x*s:,.0f} per year for {s:,} SF.'),
         ("When is it available?", availability(p)),
         ("Can I lease part of the space?", f'No. The {s:,} SF is offered to one tenant.'),
-        ("How do I arrange a tour?", f'Call {a["name"]} at {a["phone"]} or email {a["email"]}.'),
+        ("How do I arrange a tour?", f'Email {a["email"]}. {a["name"]} handles leasing.'),
         ("Do you work with tenant brokers?", "Yes. We work with tenant representation brokers and with companies that come to us directly."),
         ("Who will I be dealing with?", f'{C["name"]} owns and manages the building. No listing broker is involved.'),
     ]
@@ -161,9 +162,9 @@ def ld_listing(p):
 
 
 def ld_org():
-    return {"@type": "Organization", "@id": ORG, "name": C["name"], "url": URL + "/", "logo": URL + "/assets/logo.svg", "telephone": C["phone_e164"], "email": MAIN["email"],
+    return {"@type": "Organization", "@id": ORG, "name": C["name"], "url": URL + "/", "logo": URL + "/assets/logo.svg", "email": MAIL,
             "address": {"@type": "PostalAddress", "addressLocality": C["locality"], "addressRegion": C["region"], "postalCode": C["postal_code"], "addressCountry": "US"},
-            "contactPoint": [{"@type": "ContactPoint", "name": x["name"], "contactType": "leasing", "telephone": x["phone_e164"], "email": x["email"]} for x in C["contacts"]]}
+            "contactPoint": [{"@type": "ContactPoint", "name": x["name"], "contactType": "leasing", "email": MAIL} for x in C["contacts"]]}
 
 
 def crumbs(trail):
@@ -202,14 +203,14 @@ def page(path, title, desc, body, graph, lastmod, image=None, index=True):
 <body>
 <header class="top">
 <p class="brand"><a href="/"><img src="/assets/logo.svg" alt="" width="36" height="36"> {C["name"]}</a></p>
-<p class="reach">{call_label()} <a href="tel:{C["phone_e164"]}">{C["phone"]}</a> or email <a href="mailto:{MAIN["email"]}">{MAIN["email"]}</a></p>
+<p class="reach">Email <a href="mailto:{MAIL}">{MAIL}</a></p>
 <nav aria-label="Main">{nav}</nav>
 </header>
 <main>
 {body}
 </main>
 <footer>
-<p><strong>{C["name"]}</strong><br>{CITY} {C["postal_code"]}<br><a href="tel:{C["phone_e164"]}">{C["phone"]}</a><br><a href="mailto:{MAIN["email"]}">{MAIN["email"]}</a></p>
+<p><strong>{C["name"]}</strong><br>{CITY} {C["postal_code"]}<br><a href="mailto:{MAIL}">{MAIL}</a></p>
 </footer>
 {C["analytics_html"]}
 </body>
@@ -273,22 +274,22 @@ def build_property(p):
 
 
 def build_inquire(p):
-    a, b = people(p)[:2]
+    a = people(p)[0]
     if C["form_endpoint"]:
         form = f'<form action="{e(C["form_endpoint"])}" method="post"><input type="hidden" name="_subject" value="{e("Inquiry: " + address(p))}">'
-        note = f"Your message goes to {a['name']} and {b['name']}."
+        note = f"Your message goes to {MAIL}."
     else:
-        form = f'<form action="mailto:{a["email"]}?cc={b["email"]}&amp;subject={quote("Inquiry: " + address(p))}" method="post" enctype="text/plain">'
-        note = f"Sending opens your email app with the message filled in, addressed to {a['name']} and {b['name']}."
+        form = f'<form action="mailto:{a["email"]}?subject={quote("Inquiry: " + address(p))}" method="post" enctype="text/plain">'
+        note = f"Sending opens your email app with the message filled in, addressed to {MAIL}."
     form += '<label>Name<input name="Name" autocomplete="name" required></label><label>Email or phone<input name="Email or phone" required></label><label>Message<textarea name="Message" rows="4" required></textarea></label><label>How did you find us? (optional)<input name="How did you find us"></label><button class="button" type="submit">Send inquiry</button></form>'
     body = f'''<h1>Inquire about {e(address(p))}</h1>
 <p class="status {p["status"]}">Status: {STATUS[p["status"]]}</p>
 <p class="lead">{e(summary(p))}</p>
-<p>{call_label()} {a["name"]} at <a href="tel:{a["phone_e164"]}">{a["phone"]}</a>, or email <a href="{e(mailto(p))}">{a["email"]}</a>. You can also reach {b["name"]} at <a href="tel:{b["phone_e164"]}">{b["phone"]}</a> or <a href="mailto:{b["email"]}">{b["email"]}</a>.</p>
+<p>Email <a href="{e(mailto(p))}">{a["email"]}</a>. {a["name"]} handles leasing.</p>
 {form}
 <p class="note">{note}</p>
 <p><a href="/{p["slug"]}/">See all facts about {e(p["name"])}</a></p>'''
-    page(f'/inquire/{p["slug"]}/', f'Inquire: {address(p)}', f'Contact {a["name"]} about {address(p)}. {a["phone"]}, {a["email"]}.', body, [], p["last_updated"])
+    page(f'/inquire/{p["slug"]}/', f'Inquire: {address(p)}', f'Contact {a["name"]} about {address(p)} at {a["email"]}.', body, [], p["last_updated"])
 
 
 def flyer(p):
@@ -310,13 +311,13 @@ def flyer(p):
 
 
 def listing_copy(p):
-    a, b = people(p)[:2]
+    a = people(p)[0]
     desc = summary(p) + " " + p["highway"] + " Suited to " + p["uses"][0].lower() + p["uses"][1:] + " Tenant brokers welcome. Offered directly by the owner. Full facts: " + canon(p)
     base = [("Property name", f'{p["name"]}, {p["park"]}'), ("Street address", p["street"]), ("City, state, ZIP", cityzip(p)), ("Property type", "Industrial"), ("Subtype", "Warehouse / Distribution"),
             ("Transaction", "For lease"), ("Building size", f'{p.get("building_sf", p["size_sf"]):,} SF'), ("Space available", f'{p["size_sf"]:,} SF'), ("Divisible", "No"),
             ("Asking rent", f'{money(p["rent_sf_year"])} per SF per year'), ("Lease type", "NNN"), ("Estimated expenses", f'{money(p["nnn_sf_year"])} per SF per year'),
             ("Availability", availability(p)), ("Clear height", f'{p["clear_height_ft"]} ft'), ("Loading", p["loading"]), ("Headline", headline(p)), ("Description", desc),
-            ("Website", canon(p)), ("Company", C["name"]), ("Contact 1", f'{a["name"]}, {a["phone"]}, {a["email"]}'), ("Contact 2", f'{b["name"]}, {b["phone"]}, {b["email"]}'), ("Flyer", f'{URL}/flyers/{p["slug"]}.pdf')]
+            ("Website", canon(p)), ("Company", C["name"]), ("Contact name", a["name"]), ("Contact email", a["email"]), ("Flyer", f'{URL}/flyers/{p["slug"]}.pdf')]
     return "\n".join(f"**{k}:** {v}\n" for k, v in base)
 
 
@@ -365,22 +366,22 @@ def main():
     total = sum(x["size_sf"] for x in D["leased"]) + sum(p["size_sf"] for p in P if "size_sf" in p)
     page("/about/", f"About {C['name']}: Industrial Landlord in {CITY}", f"{C['name']} owns and manages {total:,} SF of industrial, warehouse and office space in {CITY}.",
          f'<h1>About {C["name"]}</h1><p class="lead">{C["name"]} owns and manages industrial, warehouse and office buildings in {CITY}. The buildings listed on this site total {total:,} SF, and {tot:,} SF of that is leased.</p>'
-         + table([("Company", C["name"]), ("Location", f'{CITY} {C["postal_code"]}'), ("Building space on this site", f"{total:,} SF"), ("Leased", f"{tot:,} SF"), ("Phone", C["phone"]), ("Email", MAIN["email"])])
-         + "<h2>Who you will talk to</h2>" + "".join(f'<p><strong>{x["name"]}</strong>, {x["role"].lower()}. <a href="tel:{x["phone_e164"]}">{x["phone"]}</a>, <a href="mailto:{x["email"]}">{x["email"]}</a></p>' for x in C["contacts"])
+         + table([("Company", C["name"]), ("Location", f'{CITY} {C["postal_code"]}'), ("Building space on this site", f"{total:,} SF"), ("Leased", f"{tot:,} SF"), ("Email", MAIL)])
+         + "<h2>Who you will talk to</h2>" + "".join(f'<p><strong>{x["name"]}</strong>, {x["role"].lower()}</p>' for x in C["contacts"]) + f'<p>Email <a href="mailto:{MAIL}">{MAIL}</a></p>'
          + '<p>We work with tenant representation brokers as well as companies that contact us directly. See our <a href="/track-record/">leased buildings</a>.</p>', [], newest)
 
-    page("/contact/", f"Contact {C['name']}, {CITY}", f"Call {MAIN['name']} at {MAIN['phone']} or {SECOND['name']} at {SECOND['phone']}.",
-         f"<h1>Contact {C['name']}</h1>" + "".join(f'<h2>{x["name"]}</h2><p>{x["role"]}<br>{call_label()} <a href="tel:{x["phone_e164"]}">{x["phone"]}</a><br>Email <a href="mailto:{x["email"]}">{x["email"]}</a></p>' for x in C["contacts"])
+    page("/contact/", f"Contact {C['name']}, {CITY}", f"Email {MAIL} to reach {NAMES} about leasing.",
+         f"<h1>Contact {C['name']}</h1>" + f'<p class="lead">Email <a href="mailto:{MAIL}">{MAIL}</a> to reach {NAMES} about leasing and availability.</p>'
          + "<h2>Inquire about a warehouse</h2><ul>" + "".join(f'<li><a href="/inquire/{p["slug"]}/">{e(address(p))}, {size(p)}</a></li>' for p in openwh) + "</ul><p>It helps to include your company name, the space you need, your intended use and your move-in date. If you have a broker, bring them in.</p>", [], newest)
 
     redirect("properties.html", "/available-properties/"); redirect("contact.html", "/contact/")
     redirect("warehouse-space-temple-tx/index.html", "/"); redirect("industrial-land-temple-tx/index.html", "/available-properties/")
-    write("404.html", f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | {C["name"]}</title><link rel="stylesheet" href="/assets/style.css"></head><body><main><h1>Page not found</h1><p>See <a href="/available-properties/">available properties</a> or call <a href="tel:{C["phone_e164"]}">{C["phone"]}</a>.</p></main></body></html>')
+    write("404.html", f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | {C["name"]}</title><link rel="stylesheet" href="/assets/style.css"></head><body><main><h1>Page not found</h1><p>See <a href="/available-properties/">available properties</a> or email <a href="mailto:{MAIL}">{MAIL}</a>.</p></main></body></html>')
 
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Googlebot", "Bingbot", "*"]
     write("robots.txt", "\n".join(f"User-agent: {b}\nAllow: /\n" for b in bots) + f"\nSitemap: {URL}/sitemap.xml\n")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in PAGES) + "</urlset>\n")
-    ll = [f"# {C['name']}", "", f"> {C['name']} owns and manages industrial property in {CITY}. Contact: {MAIN['name']}, {C['phone']}, {MAIN['email']}.", ""]
+    ll = [f"# {C['name']}", "", f"> {C['name']} owns and manages industrial property in {CITY}. Contact: {MAIN['name']}, {MAIL}.", ""]
     for t, ps in [("Warehouses for lease", openwh), ("Other available property", others), ("Leased - not available", closed)]:
         if ps: ll += [f"## {t}", ""] + [f"- [{p['name']}]({canon(p)}): {summary(p)}" for p in ps] + [""]
     ll += ["## Company", "", f"- [Available properties]({URL}/available-properties/)", f"- [Track record]({URL}/track-record/)", f"- [About]({URL}/about/)", f"- [Contact]({URL}/contact/)", ""]
