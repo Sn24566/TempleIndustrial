@@ -17,7 +17,7 @@
       }
     ],
     "form_endpoint": "",
-    "analytics_html": ""
+    "analytics_html": "<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"d9ccbfdd57a54caab7cd4d52005af935\"}'></script><!-- End Cloudflare Web Analytics -->"
   },
   "properties": [
     {
